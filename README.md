@@ -4,129 +4,151 @@
 
 # Français Essentiel 250
 
-### Learn practical French, one expression at a time.
+### 250 essential French expressions — learn, listen, practise and remember.
 
-**A Persian–French learning experience by Niloufar Academy**
-
-[🇮🇷 فارسی — راهنمای فارسی](README.fa.md) · [🇬🇧 English](README.md)
+**A Persian–French learning PWA by Niloufar Academy**
 
 [🇮🇷 فارسی](README.fa.md) · [🇬🇧 English](README.md)
 
-![PWA](https://img.shields.io/badge/PWA-installable-5B5FEF?style=for-the-badge)
-![Language](https://img.shields.io/badge/interface-Persian%20%2B%20French-0C9488?style=for-the-badge)
-![Expressions](https://img.shields.io/badge/expressions-250-F0A54A?style=for-the-badge)
+![PWA](https://img.shields.io/badge/Progressive%20Web%20App-installable-5B5FEF?style=for-the-badge)
+![HTML5](https://img.shields.io/badge/HTML5-application-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-custom%20UI-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111)
+![Offline](https://img.shields.io/badge/offline-precached%20assets-16865A?style=for-the-badge)
+
+**[Open the app](https://mohsenahanj.github.io/francais-essentiel-250/)** · **[View the source](https://github.com/mohsenahanj/francais-essentiel-250/tree/main/site)**
 
 </div>
 
 ---
 
-## Discover the app
+## Overview
 
-**Français Essentiel 250** is a Persian–French learning app focused on 250 essential French expressions. It brings together practical vocabulary, interactive review, quizzes and audio-supported learning in an installable Progressive Web App (PWA).
+**Français Essentiel 250** is a lightweight French-learning application for Persian speakers. It organises **250 carefully structured expressions into 17 lessons**, with Persian meanings, contextual examples and French audio. The learning flow combines lesson browsing, search, flashcards, quizzes and a spaced-review routine.
 
-## App experience
+The app is delivered as a **Progressive Web App (PWA)**: it runs in the browser, can be added to a phone's Home Screen and pre-caches its core resources for supported offline use.
+
+## At a glance
+
+- **250 expressions** with French examples and Persian translations.
+- **17 thematic lessons**, from expressing an opinion to work, education, society and everyday French.
+- **Language register labels:** *courant* (standard), *soutenu* (formal) and *familier* (informal).
+- **Exam-skill tags:** CE, CO, EE and EO.
+- **Audio practice:** tap French words or expressions to hear the supplied recordings; playback speed can be reduced.
+- **Active learning:** flashcards, lesson quizzes, random quizzes and listening practice.
+- **Personal progress:** favourites, learned items, daily goals, streaks and spaced repetition.
+- **PWA installation:** standalone display, app icons, install guidance and a service worker.
+- **Responsive interface:** designed around a phone-sized experience, with Persian RTL UI and French LTR text.
+
+## Screenshots
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="asset/img1.jpeg" alt="Smart review and interactive French practice" width="100%"><br><strong>Smart review & interactive practice</strong></td>
-<td width="50%" align="center"><img src="asset/img2.jpeg" alt="250 essential French expressions" width="100%"><br><strong>250 essential French expressions</strong></td>
+<td width="50%" align="center"><img src="asset/img1.jpeg" alt="Interactive review and practice" width="100%"><br><strong>Interactive review</strong></td>
+<td width="50%" align="center"><img src="asset/img2.jpeg" alt="French expressions and lesson content" width="100%"><br><strong>250 expressions</strong></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="asset/img3.jpeg" alt="Application and PWA overview" width="100%"><br><strong>Learning experience</strong></td>
 </tr>
 </table>
 
-## Technology & architecture
+## How it is built
 
-<img src="asset/img3.jpeg" alt="PWA and Web Audio architecture" width="100%">
+This project deliberately uses the browser platform instead of a large application framework. **There is no React, Vue, Angular, jQuery, Bootstrap or third-party JavaScript runtime dependency.** The interface and learning logic are implemented with native web technologies.
 
-## Key features
+| Layer | Implementation |
+|---|---|
+| App shell | HTML5 |
+| Layout, visual design and motion | Custom CSS3, CSS variables, media queries and CSS animations |
+| Application logic | Vanilla JavaScript (ES6+) |
+| Expression content | Structured JavaScript data in **data.js** |
+| Audio assets | Embedded MP3 data in **audio.js**; played with the native HTML Audio API and Web Audio API fallback |
+| Local progress | **localStorage** |
+| Install metadata | Web App Manifest (**manifest.webmanifest**) |
+| Offline app shell | Service Worker + Cache API (**sw.js**) |
+| Typography | Google Fonts (Newsreader, Nunito and Vazirmatn) plus locally bundled WOFF2 display fonts |
+| Feedback | FormSubmit AJAX endpoint with an email fallback |
+| Hosting and deployment | GitHub Pages, deployed by GitHub Actions |
 
-- **250 essential expressions** with Persian-language learning support.
-- Flashcards, review, quizzes and exercises.
-- Search for expressions.
-- Audio playback using supported browser capabilities.
-- Saved expressions and local learning progress.
-- Installable PWA with a web app manifest and service worker.
+### Source-code map
 
-Audio voices and some features depend on device, browser and network support.
+| File | Responsibility |
+|---|---|
+| **site/index.html** | App shell, metadata, manifest and script loading |
+| **site/app.css** | Design tokens, responsive layout, components, themes and animations |
+| **site/app.js** | Navigation, lesson views, search, cards, quizzes, audio controls and learning state |
+| **site/data.js** | The 250 French expressions, translations, examples, registers and skill tags |
+| **site/audio.js** | Embedded audio recordings used by the pronunciation feature |
+| **site/extras.js** | PWA installation guidance and feedback form |
+| **site/manifest.webmanifest** | App name, display mode, colours and icons |
+| **site/sw.js** | Pre-caches configured app files and serves cached resources when available |
+| **site/asset/** | App artwork and locally bundled font files |
+| **.github/workflows/static.yml** | Publishes the site directory to GitHub Pages |
 
-## Install on your phone
+### Audio implementation
 
-The easiest installation method is a **Progressive Web App (PWA)**. The complete app is included in this repository. Once GitHub Pages is enabled, visitors can open the published HTTPS link and add the app to their Home Screen. It then launches in an app-like window; the service worker caches the app shell for offline use.
+The pronunciation clips are bundled as encoded MP3 data in **audio.js**; they are not generated by a live text-to-speech API. Playback uses the browser's native **HTMLAudioElement**. If normal playback fails, the app attempts an **AudioContext / Web Audio API** fallback. The slow-playback control adjusts playback rate.
 
-**Important:** a GitHub repository link or a downloaded `.html` file is not an installed PWA. Reliable PWA installation and service workers require HTTPS (or localhost during development). The app runs from the hosted web address and its service worker caches the required files on the phone; it does not install a raw HTML file as a native app.
+### Offline and installation behaviour
 
-### iPhone & iPad
+The service worker pre-caches the files listed in **sw.js**, including the app shell, data, audio, icons and local assets. After a successful first load and cache installation, those cached resources can be served without a network connection. **The first visit requires a connection**, and features that contact external services (such as sending feedback or loading remote fonts) may still need the internet.
 
-1. Open the published app link in **Safari**.
+Learning progress and favourites are stored in the browser's local storage on that device. They are not synchronised to an account or cloud service.
+
+## Install on a phone
+
+Use the published HTTPS address: **[mohsenahanj.github.io/francais-essentiel-250](https://mohsenahanj.github.io/francais-essentiel-250/)**.
+
+### iPhone and iPad
+1. Open the app in **Safari**.
 2. Tap **Share**.
 3. Choose **Add to Home Screen**.
-4. Confirm with **Add**.
-5. Launch the app from the Home Screen.
+4. Keep **Open as Web App** enabled if the option appears, then tap **Add**.
 
 ### Android
-
-1. Open the published app link in **Chrome**.
-2. Tap the three-dot menu.
+1. Open the app in **Chrome**.
+2. Open the three-dot menu.
 3. Choose **Install app** or **Add to Home screen**.
-4. Confirm and launch it from the Home Screen.
+4. Confirm the installation.
 
-### Offline use
-
-After the first successful online visit, the service worker can store the app shell and configured assets in the browser cache. Only cached resources are available offline; online audio or other network-dependent features may still require internet access.
-
-**Direct app link (after enabling GitHub Pages):** https://mohsenahanj.github.io/francais-essentiel-250/  
-Open this link on the phone, then follow the iPhone or Android steps above. GitHub Pages must first be enabled in Settings → Pages.
+> A repository page or a downloaded HTML file is not a PWA installation. The app must be served from HTTPS (or localhost during development) for the service worker and standard PWA installation flow to work.
 
 ## Run locally
 
-The application files are already included in this repository. To run locally:
+No build step or package installation is required.
 
-```bash
+~~~bash
 git clone https://github.com/mohsenahanj/francais-essentiel-250.git
 cd francais-essentiel-250
-python -m http.server 8000
-```
+python -m http.server 8000 --directory site
+~~~
 
-Open `http://localhost:8000`. Service workers require HTTPS in production or localhost during development. Opening the HTML file directly with `file://` does not provide full PWA functionality.
-
-## Project structure
-
-```text
-francais-essentiel-250/
-├── asset/
-│   ├── baner.jpeg
-│   ├── img1.jpeg
-│   ├── img2.jpeg
-│   └── img3.jpeg
-├── index.html              # Application entry point
-├── manifest.webmanifest
-├── sw.js
-├── icon-192.png
-├── icon-512.png
-├── README.md               # English
-└── README.fa.md            # فارسی
-```
-
-## Technology
-
-| Area | Technology |
-|---|---|
-| Application | HTML, CSS and browser JavaScript |
-| Installability | Progressive Web App (PWA) |
-| Offline support | Service Worker and Cache API |
-| Audio | Browser audio and speech capabilities |
-| Local persistence | Browser local storage |
-| Interface | Persian (RTL) with French learning content |
+Open **http://localhost:8000** in your browser. Use localhost rather than opening index.html with a file:// URL.
 
 ## Deployment
 
-For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, then save. Once the full application source is committed and deployment succeeds, test the Pages URL on iPhone Safari and Android Chrome.
+The production site is published from the **site/** directory by the GitHub Actions workflow in **.github/workflows/static.yml**.
 
-The repository URL and deployed app URL are different. Enable GitHub Pages in Settings → Pages; after deployment succeeds, the Pages URL above is the install link.
+- GitHub Pages **Source** must be set to **GitHub Actions**.
+- A push to **main** starts the deployment workflow automatically.
+- The workflow uploads the contents of **site/** as the Pages artifact.
+
+The repository README and source code live in GitHub; the installable app is served from the Pages URL linked above.
+
+## Privacy and external services
+
+- Favourites, review status, goals and learning progress are stored locally in the browser using **localStorage**.
+- The app does not require user registration or an account.
+- The feedback form sends the message and any optional contact details to the configured FormSubmit endpoint. The form also offers an email-client fallback.
+- Google Fonts may be requested when the app is online. Local display-font files are bundled in the repository.
+- No live speech-generation API or third-party JavaScript framework is used.
 
 ## Credits
 
-**Learning brand:** Niloufar Academy  
-**Design & development:** Mohsen Ahanj  
-**GitHub:** [@mohsenahanj](https://github.com/mohsenahanj)
+- **Learning brand and educational content:** Niloufar Academy
+- **Design and development:** Mohsen Ahanj
+- **Repository:** [github.com/mohsenahanj/francais-essentiel-250](https://github.com/mohsenahanj/francais-essentiel-250)
 
-<div align="center">Made for learners building confidence in everyday French.</div>
+---
+
+<div align="center">Built for Persian speakers who want to understand and use French with more confidence.</div>
