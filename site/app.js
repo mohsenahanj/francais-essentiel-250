@@ -1,3 +1,8 @@
+/**
+ * Main application controller.
+ * Requires data.js (D) and audio.js (AU) to load before this file.
+ * Renders the learning experience and persists progress in localStorage.
+ */
 const C = [
   [1, 'Donner son avis', 'بیان نظر'],
   [15, "Exprimer l'accord et le désaccord", 'موافقت و مخالفت'],
