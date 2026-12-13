@@ -127,15 +127,6 @@ python -m http.server 8000 --directory site
 
 Open **http://localhost:8000** in your browser. Use localhost rather than opening index.html with a file:// URL.
 
-## Deployment
-
-The production site is published from the **site/** directory by the GitHub Actions workflow in **.github/workflows/static.yml**.
-
-- GitHub Pages **Source** must be set to **GitHub Actions**.
-- A push to **main** starts the deployment workflow automatically.
-- The workflow uploads the contents of **site/** as the Pages artifact.
-
-The repository README and source code live in GitHub; the installable app is served from the Pages URL linked above.
 
 ## Privacy and external services
 
