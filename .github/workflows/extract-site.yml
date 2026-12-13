@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "francais250-github.zip"
+      - "extract-trigger.txt"
       - ".github/workflows/extract-site.yml"
   workflow_dispatch:
 
