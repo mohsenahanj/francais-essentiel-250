@@ -24,28 +24,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare website from uploaded ZIP
+      - name: Validate application files
         run: |
-          set -e
-          test -f francais250-github.zip
-          mkdir -p dist
-          unzip -q francais250-github.zip -d /tmp/francais250
-          cp -a /tmp/francais250/francais250-github/. dist/
-          test -f dist/index.html
-          test -f dist/app.js
-          test -f dist/app.css
-          test -f dist/data.js
-          test -f dist/audio.js
-          echo "Website files prepared:"
-          find dist -maxdepth 2 -type f | sort
+          set -euo pipefail
+          test -f site/index.html
+          test -f site/app.css
+          test -f site/app.js
+          test -f site/data.js
+          test -f site/audio.js
+          test -f site/extras.js
+          test -f site/manifest.webmanifest
+          test -f site/sw.js
+          node --check site/app.js
+          node --check site/data.js
+          node --check site/extras.js
+          node --check site/sw.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
