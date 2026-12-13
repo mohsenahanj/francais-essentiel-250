@@ -32,7 +32,7 @@ The app is delivered as a **Progressive Web App (PWA)**: it runs in the browser,
 
 - **250 expressions** with French examples and Persian translations.
 - **17 thematic lessons**, from expressing an opinion to work, education, society and everyday French.
-- **Language register labels:** *courant* (standard), *soutenu* (formal) and *familier* (informal).
+- **Language register labels:** _courant_ (standard), _soutenu_ (formal) and _familier_ (informal).
 - **Exam-skill tags:** CE, CO, EE and EO.
 - **Audio practice:** tap French words or expressions to hear the supplied recordings; playback speed can be reduced.
 - **Active learning:** flashcards, lesson quizzes, random quizzes and listening practice.
@@ -56,34 +56,34 @@ The app is delivered as a **Progressive Web App (PWA)**: it runs in the browser,
 
 This project deliberately uses the browser platform instead of a large application framework. **There is no React, Vue, Angular, jQuery, Bootstrap or third-party JavaScript runtime dependency.** The interface and learning logic are implemented with native web technologies.
 
-| Layer | Implementation |
-|---|---|
-| App shell | HTML5 |
-| Layout, visual design and motion | Custom CSS3, CSS variables, media queries and CSS animations |
-| Application logic | Vanilla JavaScript (ES6+) |
-| Expression content | Structured JavaScript data in **data.js** |
-| Audio assets | Embedded MP3 data in **audio.js**; played with the native HTML Audio API and Web Audio API fallback |
-| Local progress | **localStorage** |
-| Install metadata | Web App Manifest (**manifest.webmanifest**) |
-| Offline app shell | Service Worker + Cache API (**sw.js**) |
-| Typography | Google Fonts (Newsreader, Nunito and Vazirmatn) plus locally bundled WOFF2 display fonts |
-| Feedback | FormSubmit AJAX endpoint with an email fallback |
-| Hosting and deployment | GitHub Pages, deployed by GitHub Actions |
+| Layer                            | Implementation                                                                                      |
+| -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| App shell                        | HTML5                                                                                               |
+| Layout, visual design and motion | Custom CSS3, CSS variables, media queries and CSS animations                                        |
+| Application logic                | Vanilla JavaScript (ES6+)                                                                           |
+| Expression content               | Structured JavaScript data in **data.js**                                                           |
+| Audio assets                     | Embedded MP3 data in **audio.js**; played with the native HTML Audio API and Web Audio API fallback |
+| Local progress                   | **localStorage**                                                                                    |
+| Install metadata                 | Web App Manifest (**manifest.webmanifest**)                                                         |
+| Offline app shell                | Service Worker + Cache API (**sw.js**)                                                              |
+| Typography                       | Google Fonts (Newsreader, Nunito and Vazirmatn) plus locally bundled WOFF2 display fonts            |
+| Feedback                         | FormSubmit AJAX endpoint with an email fallback                                                     |
+| Hosting and deployment           | GitHub Pages, deployed by GitHub Actions                                                            |
 
 ### Source-code map
 
-| File | Responsibility |
-|---|---|
-| **site/index.html** | App shell, metadata, manifest and script loading |
-| **site/app.css** | Design tokens, responsive layout, components, themes and animations |
-| **site/app.js** | Navigation, lesson views, search, cards, quizzes, audio controls and learning state |
-| **site/data.js** | The 250 French expressions, translations, examples, registers and skill tags |
-| **site/audio.js** | Embedded audio recordings used by the pronunciation feature |
-| **site/extras.js** | PWA installation guidance and feedback form |
-| **site/manifest.webmanifest** | App name, display mode, colours and icons |
-| **site/sw.js** | Pre-caches configured app files and serves cached resources when available |
-| **site/asset/** | App artwork and locally bundled font files |
-| **.github/workflows/static.yml** | Publishes the site directory to GitHub Pages |
+| File                             | Responsibility                                                                      |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| **site/index.html**              | App shell, metadata, manifest and script loading                                    |
+| **site/app.css**                 | Design tokens, responsive layout, components, themes and animations                 |
+| **site/app.js**                  | Navigation, lesson views, search, cards, quizzes, audio controls and learning state |
+| **site/data.js**                 | The 250 French expressions, translations, examples, registers and skill tags        |
+| **site/audio.js**                | Embedded audio recordings used by the pronunciation feature                         |
+| **site/extras.js**               | PWA installation guidance and feedback form                                         |
+| **site/manifest.webmanifest**    | App name, display mode, colours and icons                                           |
+| **site/sw.js**                   | Pre-caches configured app files and serves cached resources when available          |
+| **site/asset/**                  | App artwork and locally bundled font files                                          |
+| **.github/workflows/static.yml** | Publishes the site directory to GitHub Pages                                        |
 
 ### Audio implementation
 
@@ -100,12 +100,14 @@ Learning progress and favourites are stored in the browser's local storage on th
 Use the published HTTPS address: **[mohsenahanj.github.io/francais-essentiel-250](https://mohsenahanj.github.io/francais-essentiel-250/)**.
 
 ### iPhone and iPad
+
 1. Open the app in **Safari**.
 2. Tap **Share**.
 3. Choose **Add to Home Screen**.
 4. Keep **Open as Web App** enabled if the option appears, then tap **Add**.
 
 ### Android
+
 1. Open the app in **Chrome**.
 2. Open the three-dot menu.
 3. Choose **Install app** or **Add to Home screen**.
@@ -117,11 +119,11 @@ Use the published HTTPS address: **[mohsenahanj.github.io/francais-essentiel-250
 
 No build step or package installation is required.
 
-~~~bash
+```bash
 git clone https://github.com/mohsenahanj/francais-essentiel-250.git
 cd francais-essentiel-250
 python -m http.server 8000 --directory site
-~~~
+```
 
 Open **http://localhost:8000** in your browser. Use localhost rather than opening index.html with a file:// URL.
 
