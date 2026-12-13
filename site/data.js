@@ -1,3 +1,7 @@
+/**
+ * Curated learning dataset: 250 French expressions with Persian meanings,
+ * contextual examples, register labels and exam-skill tags.
+ */
 const D = [
   {
     n: 1,
