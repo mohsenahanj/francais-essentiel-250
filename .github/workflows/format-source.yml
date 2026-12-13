@@ -1,9 +1,6 @@
 name: Format and validate source
 
 on:
-  push:
-    paths:
-      - "format-source-again.trigger"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +26,7 @@ jobs:
           npx --yes prettier@3.6.2 --write \
             README.md README.fa.md \
             ".github/workflows/*.yml" \
-            "site/*.js" "site/*.css" "site/*.html" \
+            site/app.js site/data.js site/extras.js site/sw.js site/app.css site/index.html \
             .prettierrc.json
           npx --yes prettier@3.6.2 --write --parser json site/manifest.webmanifest
 
