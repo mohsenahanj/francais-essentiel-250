@@ -47,5 +47,6 @@ jobs:
             echo "No source changes to commit."
           else
             git commit -m "chore: extract website source from uploaded archive"
+            git pull --rebase origin main
             git push
           fi
