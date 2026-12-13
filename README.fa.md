@@ -68,7 +68,7 @@
 | ذخیره پیشرفت   | **localStorage** مرورگر                                                                     |
 | اطلاعات نصب    | Web App Manifest در **manifest.webmanifest**                                                |
 | استفاده آفلاین | Service Worker و Cache API در **sw.js**                                                     |
-| تایپوگرافی     | Google Fonts شامل Newsreader، Nunito و Vazirmatn؛ به‌علاوه فونت‌های نمایشی WOFF2 محلی       |
+| تایپوگرافی     | Google Fonts شامل Nunito و Vazirmatn؛ به‌علاوه فونت‌های نمایشی WOFF2 محلی (Limelight، Great Vibes و Playfair Display)       |
 | فرم بازخورد    | ارسال از طریق FormSubmit و امکان جایگزین ارسال با ایمیل                                     |
 | میزبانی        | GitHub Pages با انتشار خودکار از طریق GitHub Actions                                        |
 
