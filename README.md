@@ -8,6 +8,8 @@
 
 **A Persian–French learning experience by Niloufar Academy**
 
+[🇮🇷 فارسی — راهنمای فارسی](README.fa.md) · [🇬🇧 English](README.md)
+
 [🇮🇷 فارسی](README.fa.md) · [🇬🇧 English](README.md)
 
 ![PWA](https://img.shields.io/badge/PWA-installable-5B5FEF?style=for-the-badge)
@@ -48,9 +50,9 @@ Audio voices and some features depend on device, browser and network support.
 
 ## Install on your phone
 
-The easiest intended installation method is a **Progressive Web App (PWA)**. The app is hosted on a secure HTTPS website. Visitors open one link and add it to their Home Screen; it then launches in an app-like window. The service worker can cache the app shell and configured files for offline use.
+The easiest installation method is a **Progressive Web App (PWA)**. The complete app is included in this repository. Once GitHub Pages is enabled, visitors can open the published HTTPS link and add the app to their Home Screen. It then launches in an app-like window; the service worker caches the app shell for offline use.
 
-**Important:** a GitHub repository link or a downloaded `.html` file is not an installed PWA. Reliable PWA installation and service workers require HTTPS (or localhost during development), and the actual application files must be deployed to the website.
+**Important:** a GitHub repository link or a downloaded `.html` file is not an installed PWA. Reliable PWA installation and service workers require HTTPS (or localhost during development). The app runs from the hosted web address and its service worker caches the required files on the phone; it does not install a raw HTML file as a native app.
 
 ### iPhone & iPad
 
@@ -71,11 +73,12 @@ The easiest intended installation method is a **Progressive Web App (PWA)**. The
 
 After the first successful online visit, the service worker can store the app shell and configured assets in the browser cache. Only cached resources are available offline; online audio or other network-dependent features may still require internet access.
 
-> **Install link:** the direct app link will be added after the complete application source is deployed to an HTTPS host. Until then, this repository is the project page, not an install link.
+**Direct app link (after enabling GitHub Pages):** https://mohsenahanj.github.io/francais-essentiel-250/  
+Open this link on the phone, then follow the iPhone or Android steps above. GitHub Pages must first be enabled in Settings → Pages.
 
 ## Run locally
 
-Once the application files are present:
+The application files are already included in this repository. To run locally:
 
 ```bash
 git clone https://github.com/mohsenahanj/francais-essentiel-250.git
@@ -94,7 +97,7 @@ francais-essentiel-250/
 │   ├── img1.jpeg
 │   ├── img2.jpeg
 │   └── img3.jpeg
-├── index.html              # Application entry point — to be published
+├── index.html              # Application entry point
 ├── manifest.webmanifest
 ├── sw.js
 ├── icon-192.png
@@ -118,7 +121,7 @@ francais-essentiel-250/
 
 For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, then save. Once the full application source is committed and deployment succeeds, test the Pages URL on iPhone Safari and Android Chrome.
 
-The repository URL and deployed app URL are different. The Pages URL becomes the installation link only after the actual app entry point and required assets are present.
+The repository URL and deployed app URL are different. Enable GitHub Pages in Settings → Pages; after deployment succeeds, the Pages URL above is the install link.
 
 ## Credits
 
