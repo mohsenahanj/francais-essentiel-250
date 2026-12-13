@@ -1,0 +1,50 @@
+name: Extract website source from archive
+
+on:
+  push:
+    paths:
+      - "francais250-github.zip"
+      - ".github/workflows/extract-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract website files
+        run: |
+          set -euo pipefail
+          test -f francais250-github.zip
+          rm -rf /tmp/francais250-extract
+          mkdir -p /tmp/francais250-extract site
+          unzip -q francais250-github.zip -d /tmp/francais250-extract
+          test -f /tmp/francais250-extract/francais250-github/index.html
+          cp -a /tmp/francais250-extract/francais250-github/. site/
+          test -f site/index.html
+          test -f site/app.css
+          test -f site/app.js
+          test -f site/data.js
+          test -f site/audio.js
+          echo "Extracted source files:"
+          find site -maxdepth 2 -type f -printf '%p (%s bytes)\\n' | sort
+
+      - name: Commit extracted source
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+          else
+            git commit -m "chore: extract website source from uploaded archive"
+            git push
+          fi
