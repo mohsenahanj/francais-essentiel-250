@@ -1,5 +1,5 @@
 // Bump VERSION on every release so installed apps update.
-const VERSION = 'fr250-v11';
+const VERSION = 'fr250-v12';
 const FILES = [
   './',
   'index.html',
