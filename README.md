@@ -66,7 +66,7 @@ This project deliberately uses the browser platform instead of a large applicati
 | Local progress                   | **localStorage**                                                                                    |
 | Install metadata                 | Web App Manifest (**manifest.webmanifest**)                                                         |
 | Offline app shell                | Service Worker + Cache API (**sw.js**)                                                              |
-| Typography                       | Google Fonts (Newsreader, Nunito and Vazirmatn) plus locally bundled WOFF2 display fonts            |
+| Typography                       | Google Fonts (Nunito and Vazirmatn) plus locally bundled WOFF2 display fonts (Limelight, Great Vibes and Playfair Display)            |
 | Feedback                         | FormSubmit AJAX endpoint with an email fallback                                                     |
 | Hosting and deployment           | GitHub Pages, deployed by GitHub Actions                                                            |
 
