@@ -1,5 +1,5 @@
 // Bump VERSION on every release so installed apps update.
-const VERSION = 'fr250-v12';
+const VERSION = 'fr250-v13';
 const FILES = [
   './',
   'index.html',
@@ -8,6 +8,8 @@ const FILES = [
   'audio.js',
   'app.js',
   'extras.js',
+  'desktop.css',
+  'desktop.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
